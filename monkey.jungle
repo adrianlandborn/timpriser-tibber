@@ -3,8 +3,9 @@ project.manifest = manifest.xml
 # Source code (secrets/ holds the local, git-ignored token class)
 base.sourcePath = source;secrets
 
-# Resources
-base.resourcePath = resources
+# Resources. .cache/ciq/build-info holds the build timestamp written by scripts/lib.sh
+# (dev builds only; monkey-release.jungle leaves it out, so store builds show no time).
+base.resourcePath = resources;.cache/ciq/build-info
 
 # Glance-triggered background price fetch: on by default (the :noBgFetch stub is dropped).
 # Tier B has a 32 KB glance heap, too small for it, so it gets the stub instead.

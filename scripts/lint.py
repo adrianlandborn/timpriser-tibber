@@ -103,6 +103,20 @@ def strings_check():
     return errors
 
 
+def version_check():
+    """The settings screen shows resources/version.xml; it must match manifest.xml."""
+    try:
+        manifest = ET.parse(ROOT / "manifest.xml").getroot()
+        app = next(manifest.iter("{http://www.garmin.com/xml/connectiq}application"))
+        shown = next(e.text.strip().strip('"') for e in ET.parse(ROOT / "resources/version.xml").getroot().iter("jsonData")
+                     if e.get("id") == "AppVersion")
+    except (ET.ParseError, StopIteration, FileNotFoundError):
+        return ["resources/version.xml: missing AppVersion jsonData"]
+    if shown != app.get("version"):
+        return [f"resources/version.xml: AppVersion '{shown}' != manifest.xml version '{app.get('version')}'"]
+    return []
+
+
 def script_check():
     errors = []
     shell = list((ROOT / "scripts").glob("*.sh")) + list((ROOT / ".agents/scripts").glob("*.sh"))
@@ -123,7 +137,7 @@ def script_check():
 
 def main():
     staged = "--staged" in sys.argv[1:]
-    errors = secret_scan(staged) + xml_check() + strings_check() + script_check()
+    errors = secret_scan(staged) + xml_check() + strings_check() + version_check() + script_check()
     if errors:
         print(f"FAIL lint — {len(errors)} problem(s):")
         for err in errors[:40]:
@@ -132,7 +146,7 @@ def main():
     hooks = subprocess.run(["git", "config", "core.hooksPath"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if hooks != ".githooks":
         print("WARN pre-commit hook not installed: run scripts/setup-agents.sh")
-    print("OK   lint (secrets, XML, strings, scripts)")
+    print("OK   lint (secrets, XML, strings, version, scripts)")
     return 0
 
 

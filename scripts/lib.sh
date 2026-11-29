@@ -58,10 +58,20 @@ resolve_key() {
         || die "secrets/Secrets.mc missing. Copy it from Secrets.mc.example (human step; agents must not create it)."
 }
 
+# Build timestamp shown under the version on the settings screen. Only monkey.jungle
+# (dev builds) includes this folder; store builds from monkey-release.jungle do not.
+write_build_info() {
+    local dir="$CACHE_DIR/build-info"
+    mkdir -p "$dir"
+    printf '<resources>\n    <jsonDataResources>\n        <jsonData id="BuildTime">"%s"</jsonData>\n    </jsonDataResources>\n</resources>\n' \
+        "$(date '+%Y-%m-%d %H:%M')" > "$dir/build_info.xml"
+}
+
 setup_toolchain() {
     resolve_sdk
     resolve_java
     resolve_key
+    write_build_info
 }
 
 # Strip absolute paths and line/column numbers so baselines survive edits.
