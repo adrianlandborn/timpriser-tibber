@@ -44,6 +44,7 @@ class SettingsScrollTestDc {
         }
     }
     function getTextWidthInPixels(text, font) { return text.length() * 5; }
+    function getFontHeight(font) { return 20; }
     function clearClip() {}
 
     function setClip(left, top, width, height) {
