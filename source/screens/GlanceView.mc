@@ -84,10 +84,12 @@ class TibberGlanceView extends WatchUi.GlanceView {
         try {
             var lastTry = Storage.getValue("tibber_bg_try");
             var now = Time.now().value();
-            if (lastTry instanceof Number && now - (lastTry as Number) < RETRY_SECONDS && now >= (lastTry as Number)) {
+            if (Background.getTemporalEventRegisteredTime() != null) {
+                // A fetch requested earlier has not run yet: still loading.
+                _fetching = true;
                 return;
             }
-            if (Background.getTemporalEventRegisteredTime() != null) {
+            if (lastTry instanceof Number && now - (lastTry as Number) < RETRY_SECONDS && now >= (lastTry as Number)) {
                 return;
             }
             Storage.setValue("tibber_bg_try", now);
@@ -96,6 +98,14 @@ class TibberGlanceView extends WatchUi.GlanceView {
         } catch (e) {
             _fetching = false;
         }
+    }
+
+    /** Called by the app when the background fetch has finished, with or without prices. */
+    (:bgFetch)
+    function onBackgroundFetchDone() as Void {
+        _fetching = false;
+        loadPrice();
+        WatchUi.requestUpdate();
     }
 
     function onUpdate(dc) {
@@ -113,7 +123,7 @@ class TibberGlanceView extends WatchUi.GlanceView {
         var textX = 12;
         var availableWidth = width - textX - 12;
         var metadataLine = "";
-        var priceLine = str(Rez.Strings.OpenTibber);
+        var priceLine = str(_fetching ? Rez.Strings.LoadingPrices : Rez.Strings.OpenTibber);
         var selectedPriceFont = null;
         var priceType = Storage.getValue("tibber_price_type");
         if (!(priceType instanceof String) || !((priceType as String).equals("TOTAL") || (priceType as String).equals("SPOT"))) {

@@ -24,7 +24,7 @@ Prices are shown in the minor unit of the currency Tibber returns: SEK as öre, 
 
 ## Glance
 
-The glance shows the current price from the app's saved prices. When there are no prices for today (for example after midnight), showing the glance requests one background fetch of today's prices; the glance updates when they arrive. There is no recurring schedule, so a watch where the glance is never shown never fetches. Attempts are at most one per 15 minutes, and the fetch is skipped without a token. On DST change days the fetch gives up and the glance shows "Open the app" until the app is opened.
+The glance shows the current price from the app's saved prices. When there are no prices for today (for example after midnight), showing the glance requests one background fetch of today's prices. While it runs the glance shows "Fetching prices..." and switches to the price when it arrives; if the fetch fails (no token, no connection) it falls back to "Open the app". There is no recurring schedule, so a watch where the glance is never shown never fetches. Attempts are at most one per 15 minutes, and the fetch is skipped without a token. On DST change days the fetch gives up and the glance shows "Open the app" until the app is opened.
 
 The background fetch uses the token from the app settings. During development, a token that only exists in the local `secrets/Secrets.mc` is copied to `Storage` (`tibber_dev_token`) the first time the app uses it, because that class is not available in the background process; open the app once after clearing the app data.
 

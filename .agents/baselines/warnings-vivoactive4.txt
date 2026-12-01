@@ -1,12 +1,17 @@
+WARNING: vivoactive4: resources-deu/strings/strings.xml: String resource 'LoadingPrices' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources-deu/strings/strings.xml: String resource 'OpenTibber' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
+WARNING: vivoactive4: resources-dut/strings/strings.xml: String resource 'LoadingPrices' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources-dut/strings/strings.xml: String resource 'OpenTibber' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
+WARNING: vivoactive4: resources-eng/strings/strings.xml: String resource 'LoadingPrices' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources-eng/strings/strings.xml: String resource 'OpenTibber' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
+WARNING: vivoactive4: resources-nob/strings/strings.xml: String resource 'LoadingPrices' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources-nob/strings/strings.xml: String resource 'OpenTibber' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/resources.xml: Font resource 'PoppinsLarge' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/resources.xml: Font resource 'PoppinsMedium' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/resources.xml: Font resource 'PoppinsMicro' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/resources.xml: Font resource 'PoppinsSmall' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/resources.xml: Font resource 'PoppinsTiny' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
+WARNING: vivoactive4: resources/strings/strings.xml: String resource 'LoadingPrices' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: resources/strings/strings.xml: String resource 'OpenTibber' specifies the 'glance' resource scope, but app type 'widget' does not support glances on device 'vivoactive4'.
 WARNING: vivoactive4: source/app/App.mc: Glance applications are not supported for app type 'widget' on device 'vivoactive4' with minimum API Level 3.3.1. The (:glance) annotation will be ignored.
 WARNING: vivoactive4: source/components/HourLevelBar.mc: Glance applications are not supported for app type 'widget' on device 'vivoactive4' with minimum API Level 3.3.1. The (:glance) annotation will be ignored.

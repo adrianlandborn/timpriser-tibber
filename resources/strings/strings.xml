@@ -3,7 +3,7 @@
     <string id="TotalPerTibber">Enligt Tibber</string>
     <string id="PercentUnit">%</string>
     <string id="Loading">Laddar...</string>
-    <string id="LoadingPrices">Laddar priser...</string>
+    <string id="LoadingPrices" scope="glance">Hämtar priser...</string>
     <string id="AppSubtitle">Tibber elpris</string>
     <string id="ErrorTitle">Fel</string>
     <string id="ErrorUnknown">Något gick fel. Försök igen</string>
