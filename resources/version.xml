@@ -1,6 +1,6 @@
 <resources>
     <!-- Shown on the settings screen. Kept in sync with manifest.xml by scripts/release-prepare.sh and checked by scripts/lint.py. -->
     <jsonDataResources>
-        <jsonData id="AppVersion">"1.2.0"</jsonData>
+        <jsonData id="AppVersion">"1.3.0"</jsonData>
     </jsonDataResources>
 </resources>

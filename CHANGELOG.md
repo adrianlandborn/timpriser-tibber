@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 - 2026-12-01
+
+- Show "Fetching prices..." in the glance while the background fetch runs
+- Show app version and dev build time on the settings screen
+- Document the widget logo crash as a likely simulator artifact
+- Fetch today's prices in the background when the glance has none
+- Shorter, clearer error messages for token and connection problems
+- Document touch graph scrubbing as a future feature idea
+- Write versioned release packages to dist/
+
 ## Unreleased
 
 - Shorter, clearer error messages that say what to fix, such as a missing or invalid Tibber token, no phone connection or Tibber being unavailable.
