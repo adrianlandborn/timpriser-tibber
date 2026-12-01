@@ -83,7 +83,8 @@ The simulator may differ from a real watch. Confirm on hardware when possible.
 
 ### Resources
 
-- `WidgetView` loads the logo through `loadWidgetLogo()`, which draws without it if the device rejects the bitmap (seen on `vivoactive4` in the simulator).
+- `WidgetView` loads the logo bitmap through `loadWidgetLogo()`. Now and then the load fails with `Invalid Resource Specified` (seen on `vivoactive4`, `fr245m`, `descentmk2`, `fenix6pro` and others in the simulator). That error cannot be caught, so the `try/catch` does not prevent the crash. It has only been seen on the first launch after a new build, and a second launch of the same build works, so it is most likely the simulator still holding the previous build's resources. Not seen on a watch.
+- Drawing the bolt with `Dc` primitives instead (lines, or filled quads with round joins) was tried on 2026-12-01 and rejected: at about 40 px on MIP screens it looked thin and ragged next to the bitmap rasterized from `resources/lightning.svg`. Revisit only if the crash is reported from a real watch.
 
 ## Memory design notes
 
@@ -135,7 +136,7 @@ Devices added by the smoke test that still need a human look in the simulator (`
 | 2 | `descentg2`, `descentmk2`, `descentmk343mm`, `descentmk351mm`, `enduro3`, `epix2pro51mm`, `fenixe`, `fr57047mm`, `marqaviator`, `marqdriver`, `approachs50`, `approachs7042mm`, `approachs7047mm` | DOWN + SELECT did not open the widget in the script: open it by hand, then the graph and settings screens. |
 | 3 | `vivoactive3m`, `venusqm`, `legacyherocaptainmarvel`, `legacyherofirstavenger`, `legacysagadarthvader`, `legacysagarey` | Touch, no glance: a tap should scroll main, quarter-hour graph, hourly graph, back to main (see "Device-specific behavior"). |
 | 4 | `instinctcrossoveramoled` | The simulator's analog hands cover the widget: is the price still readable? |
-| 4 | `fr245m`, `descentmk2` | Each crashed once on the first launch with `Invalid Resource Specified` in `loadWidgetLogo` (WidgetView.mc), then worked. Launch several times; if it repeats, find the cause. |
+| 4 | `fr245m`, `descentmk2` | Each crashed once on the first launch with `Invalid Resource Specified` in `loadWidgetLogo` (WidgetView.mc), then worked. Likely a simulator artifact (see "Memory design notes"); confirm it does not happen on a watch. |
 | 4 | `fr255` | Only a 512 KB main-app limit with the full glance: open the graph and settings screens and watch memory. |
 
 Everything else added by the smoke test showed the correct widget in the simulator on 2026-11-05 (screenshots are in `.cache/ciq/smoke/`, which is not committed; rerun `scripts/device-smoke.sh <device>` to regenerate them). Nothing has been tried on a real watch.
