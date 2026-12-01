@@ -2,21 +2,10 @@
 
 ## 1.3.0 - 2026-12-01
 
-- Show "Fetching prices..." in the glance while the background fetch runs
-- Show app version and dev build time on the settings screen
-- Document the widget logo crash as a likely simulator artifact
-- Fetch today's prices in the background when the glance has none
+- Fetch today's prices in the background when the glance has none. (For newer devices only)
 - Shorter, clearer error messages for token and connection problems
-- Document touch graph scrubbing as a future feature idea
-- Write versioned release packages to dist/
-
-## Unreleased
-
-- Shorter, clearer error messages that say what to fix, such as a missing or invalid Tibber token, no phone connection or Tibber being unavailable.
-- The compact screen on watches without glances shows "Token missing" until a token is entered, and the glance shows "Open the app" when there is no price yet.
-- A token that is obviously mistyped (too short or containing spaces) is reported before contacting Tibber.
-- The glance now fetches today's prices by itself when it has none, so you no longer need to open the app first each day. It shows "Fetching prices..." while fetching. It only fetches when the glance is shown and prices are missing, never on a schedule. Not available on Fenix 6 Pro, Forerunner 245 Music/745/945, Descent Mk2 and MARQ (first generation), where the glance has too little memory; there it still shows "Open the app".
-- The app version is shown at the bottom of the settings screen.
+- Show app version and dev build time on the settings screen
+- Bug fixes and design tweaks.
 
 ## 1.2.0 - 2026-11-11
 
