@@ -3,7 +3,7 @@
     <string id="TotalPerTibber">Via Tibber</string>
     <string id="PercentUnit">%</string>
     <string id="Loading">Laden...</string>
-    <string id="LoadingPrices">Prijzen laden...</string>
+    <string id="LoadingPrices" scope="glance">Prijzen ophalen...</string>
     <string id="AppSubtitle">Tibber stroomprijs</string>
     <string id="ErrorTitle">Fout</string>
     <string id="ErrorUnknown">Er ging iets mis. Opnieuw</string>

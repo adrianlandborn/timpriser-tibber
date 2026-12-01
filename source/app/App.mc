@@ -7,6 +7,8 @@ class TibberApp extends Application.AppBase {
     private var _priceView;
     /** Lite start screen; only set on devices without glance support. */
     private var _liteView;
+    /** Glance view in the glance process; told when the background fetch finishes. */
+    private var _glanceView;
 
     /** Initialize the base Connect IQ application. */
     function initialize() {
@@ -75,15 +77,20 @@ class TibberApp extends Application.AppBase {
         return [new TibberBackgroundDelegate()];
     }
 
-    /** The background fetch has stored prices (or given up): redraw so the glance re-reads the cache. */
+    /** The background fetch has stored prices (or given up): the glance re-reads the cache. */
     (:bgFetch)
     function onBackgroundData(data) as Void {
+        if (_glanceView != null) {
+            (_glanceView as TibberGlanceView).onBackgroundFetchDone();
+        }
         WatchUi.requestUpdate();
     }
 
     /** Provide a compact current-price preview in the widget glance list. */
     function getGlanceView() {
-        return [new TibberGlanceView()];
+        var glanceView = new TibberGlanceView();
+        _glanceView = glanceView;
+        return [glanceView];
     }
 
 }
